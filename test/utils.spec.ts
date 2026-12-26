@@ -223,6 +223,34 @@ test('if fallbacks are provided, those are preferred over disabled eslint rules'
   expect(prettier).toMatchObject({ singleQuote: true });
 });
 
+test('if comma-dangle is disabled or null, fall back to fallbackPrettierOptions or undefined', () => {
+  const disabled = getOptionsForFormatting({
+    rules: { 'comma-dangle': ['off'] },
+  });
+  expect(disabled.prettier.trailingComma).toBeUndefined();
+
+  const disabledWithFallback = getOptionsForFormatting(
+    { rules: { 'comma-dangle': ['off'] } },
+    {},
+    { trailingComma: 'all' },
+  );
+  expect(disabledWithFallback.prettier.trailingComma).toBe('all');
+
+  const disabledWithValue = getOptionsForFormatting(
+    { rules: { 'comma-dangle': [0, 'never'] } },
+    {},
+    { trailingComma: 'all' },
+  );
+  expect(disabledWithValue.prettier.trailingComma).toBe('all');
+
+  const nullValue = getOptionsForFormatting(
+    { rules: { 'comma-dangle': ['error', null] } },
+    {},
+    { trailingComma: 'es5' },
+  );
+  expect(nullValue.prettier.trailingComma).toBe('es5');
+});
+
 test('if fallbacks are provided, those are used if not found in eslint', () => {
   const { prettier } = getOptionsForFormatting({ rules: {} }, undefined, {
     singleQuote: false,
