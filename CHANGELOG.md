@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 17.1.4
+
+### Patch Changes
+
+- [#1232](https://github.com/prettier/prettier-eslint/pull/1232) [`3f2d613`](https://github.com/prettier/prettier-eslint/commit/3f2d6134497535d17b154c3638376686713a925d) Thanks [@ZhenyangZent](https://github.com/ZhenyangZent)! - fix: use fallback when comma-dangle rule is disabled
+
 ## 17.1.3
 
 ### Patch Changes
