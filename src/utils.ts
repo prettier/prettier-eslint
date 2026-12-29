@@ -366,7 +366,11 @@ function getTrailingComma(eslintValue: unknown, fallbacks: PrettierOptions) {
     eslintValue.startsWith('always')
   ) {
     prettierValue = 'es5';
-  } else if (typeof eslintValue === 'object') {
+  } else if (
+    ruleValueExists(eslintValue) &&
+    eslintValue !== null &&
+    typeof eslintValue === 'object'
+  ) {
     prettierValue = getValFromTrailingCommaConfig(
       eslintValue as Record<'arrays' | 'functions' | 'objects', string>,
     );
