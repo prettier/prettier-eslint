@@ -223,6 +223,32 @@ test('if fallbacks are provided, those are preferred over disabled eslint rules'
   expect(prettier).toMatchObject({ singleQuote: true });
 });
 
+test('numeric indent rules take precedence over a useTabs fallback', () => {
+  const { prettier } = getOptionsForFormatting(
+    { rules: { indent: ['error', 4] } },
+    {},
+    { useTabs: true },
+  );
+  expect(prettier).toMatchObject({ tabWidth: 4, useTabs: false });
+});
+
+test('useTabs fallbacks still apply if indent is disabled', () => {
+  const { prettier } = getOptionsForFormatting(
+    { rules: { indent: ['off', 4] } },
+    {},
+    { useTabs: true },
+  );
+  expect(prettier.useTabs).toBe(true);
+});
+
+test('explicit useTabs options still override numeric indent rules', () => {
+  const { prettier } = getOptionsForFormatting(
+    { rules: { indent: ['error', 4] } },
+    { useTabs: true },
+  );
+  expect(prettier.useTabs).toBe(true);
+});
+
 test('if comma-dangle is disabled or null, fall back to fallbackPrettierOptions or undefined', () => {
   const disabled = getOptionsForFormatting({
     rules: { 'comma-dangle': ['off'] },
