@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 17.1.5
+
+### Patch Changes
+
+- [#1234](https://github.com/prettier/prettier-eslint/pull/1234) [`d71c88a`](https://github.com/prettier/prettier-eslint/commit/d71c88a8a3c4477cb8beff179d25ea46c10af0ef) Thanks [@XMbht](https://github.com/XMbht)! - fix: infer space indentation from numeric ESLint indent rules before using the `useTabs` fallback
+
 ## 17.1.4
 
 ### Patch Changes
