@@ -433,7 +433,10 @@ function getSemi(eslintValue: unknown, fallbacks: PrettierOptions) {
 }
 
 function getUseTabs(eslintValue: unknown, fallbacks: PrettierOptions) {
-  const prettierValue = eslintValue === 'tab' ? true : RULE_NOT_CONFIGURED;
+  const prettierValue =
+    eslintValue === 'tab' || typeof eslintValue === 'number'
+      ? eslintValue === 'tab'
+      : RULE_NOT_CONFIGURED;
 
   return makePrettierOption('useTabs', prettierValue, fallbacks);
 }
