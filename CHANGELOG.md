@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 17.1.6
+
+### Patch Changes
+
+- [#1236](https://github.com/prettier/prettier-eslint/pull/1236) [`cdca026`](https://github.com/prettier/prettier-eslint/commit/cdca026a3a998d0d84dc47276bb1fc1edadc88f0) Thanks [@pikabrofar](https://github.com/pikabrofar)! - fix: infer `bracketSameLine` from the `{ location }` option of `react/jsx-closing-bracket-location`
+
 ## 17.1.5
 
 ### Patch Changes
