@@ -145,6 +145,21 @@ const getPrettierOptionsFromESLintRulesTests: Array<{
   },
   {
     rules: {
+      'react/jsx-closing-bracket-location': [2, { location: 'after-props' }],
+    },
+    options: { bracketSameLine: true },
+  },
+  {
+    rules: {
+      'react/jsx-closing-bracket-location': [
+        2,
+        { location: 'after-props', nonEmpty: 'tag-aligned' },
+      ],
+    },
+    options: { bracketSameLine: false },
+  },
+  {
+    rules: {
       'arrow-parens': [2, 'always'],
     },
     options: { arrowParens: 'always' },

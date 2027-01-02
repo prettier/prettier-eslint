@@ -152,8 +152,14 @@ const OPTION_GETTERS: Record<keyof PrettierOptions, OptionGetter> = {
     ruleValueToPrettierOption: getUseTabs,
   },
   bracketSameLine: {
-    ruleValue: rules =>
-      getRuleValue(rules, 'react/jsx-closing-bracket-location', 'nonEmpty'),
+    ruleValue(rules) {
+      const name = 'react/jsx-closing-bracket-location';
+      const value = getRuleValue(rules, name, 'nonEmpty');
+      // `{ location }` is the rule's older spelling of `{ nonEmpty }`
+      return value === RULE_NOT_CONFIGURED
+        ? getRuleValue(rules, name, 'location')
+        : value;
+    },
     ruleValueToPrettierOption: getBracketSameLine,
   },
   arrowParens: {
